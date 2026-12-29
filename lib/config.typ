@@ -14,7 +14,7 @@
   use-part: true,
   page: (
     paper: "us-letter",
-    background: image("/assets/paper/default.jpg"),
+    background: image("/assets/paper/default.jpg", width: 100%, height: 100%),
   ),
   theme: (
     text: (

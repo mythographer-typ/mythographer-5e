@@ -36,7 +36,8 @@
     it.fields().keys().contains("label") and it.label != "dnd-image-heading-section"
       or not it.fields().keys().contains("label")
   ) {
-    pagebreak()
+    // 02/11/2026 removed pb
+    // pagebreak(weak: true, to: self.theme.heading.level-1.to)
   }
 
   align(left)[
