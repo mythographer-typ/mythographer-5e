@@ -2,7 +2,7 @@ part = Part
 
 chapter = { $t ->
   *[sing] Chapter
-   [plur] Chapter
+   [plur] Chapters
    [short] Ch.
 }
 
@@ -13,7 +13,7 @@ component = { $t ->
   *[sing] Component
    [plur] Components
 }
-duration = duration
+duration = Duration
 
 ## Feat
 prerequisite = Prerequisite
@@ -27,6 +27,9 @@ prerequisite = Prerequisite
 ##   swarm    ($msize, $count, $gender, $inner)  -> "<size> swarm of <inner>"
 ##     $inner is a creature phrase the code already built (plural, with the swarm's creature size)
 ##     the code calls gender/swarm with mtype "swarm" and count 1
+##   size-word      ($mtype, $msize, $count)     -> the size adjective alone, agreeing with the type
+##   creature-sizes ($mtype, $count, $sizes)     -> "<sizes> <type>" for creatures with several sizes
+##     $sizes is already joined by the code from size-word results ("Small or Medium")
 ## Helper messages (size, type, swarm-noun) may be restructured freely.
 
 # English has no grammatical gender.
@@ -136,10 +139,12 @@ swarm-noun =
 
 ## Phrases: word order is decided here
 creature = { size } { type }
+size-word = { size }
+creature-sizes = { $sizes } { type }
 swarm = { size } { swarm-noun } of { $inner }
 
 ### Alignment
-L = Legal
+L = Lawful
 N = Neutral
 NX = Neutral
 NY = Neutral
@@ -149,7 +154,7 @@ E = Evil
 U = Unaligned
 A = Any Alignment
 
-CGNYE = Any Chaotic Alignment    	
+CGNYE = Any Chaotic Alignment
 LGNYE = Any Lawful Alignment
 NXGNYE = Any Neutral Alignment
 NXCGNYE = Any Non-Lawful Alignment
@@ -171,14 +176,14 @@ stype =
    }
 
 ### Misc
-dc = CD
+dc = DC
 armor-class = Armor Class
 hit-points = Hit Points
 speed = Speed
 
 ### Ability Score
 str = { $t ->
-   *[short] STR
+   *[short] str
    [long] strength
 }
 dex = { $t ->
@@ -213,13 +218,13 @@ recharge = Recharge
 
 ### TRAITS
 saving-throw = { $t ->
-   [sing] Saving Thow
+   [sing] Saving Throw
    *[plur] Saving Throws
 }
 
 skill = { $t ->
-   *[sing] Ability
-   [plur] Abilities
+   *[sing] Skill
+   [plur] Skills
    [acrobatics] acrobatics
    [animal] animal handling
    [arcana] arcana
@@ -281,7 +286,7 @@ languages = { $t ->
    [P] Primordial
    [S] Sylvan
    [T] Terran
-   [TC] Thieves' cant
+   [TC] Thieves' Cant
    [U] Undercommon
 }
 
@@ -304,17 +309,17 @@ damage-type = { $t ->
 
 vulnerable = { $t ->
   *[sing] Damage Vulnerability
-   [plur] Damage Vulnerability
+   [plur] Damage Vulnerabilities
 }
 
 resist = { $t ->
   *[sing] Damage Resistance
-   [plur] Damage Resistance
+   [plur] Damage Resistances
 } 
 
 immune = { $t ->
    *[sing] Damage Immunity
-    [plur] Damage Immunity
+    [plur] Damage Immunities
 }
 
 data-condition = { $t -> 
@@ -345,7 +350,7 @@ condition-immune = { $t ->
 in-lair = or {$experience} XP in Lair
 
 # 3 XP 700, or 1800 when part of a coven
-coven = or {$cr} ({$exp} XP) when part of a coven. 
+coven = or {$cr} ({$exp} XP) when part of a coven.
 xp = XP
 cr = CR
 proficiency-bonus = PB
@@ -396,7 +401,7 @@ spell-type = { $t ->
 
 spell-frequency = { $t ->
    [rest] rest
-   [restLong] restLong
+   [restLong] long rest
    [daily] daily
    [weekly] weekly
    [monthly] monthly

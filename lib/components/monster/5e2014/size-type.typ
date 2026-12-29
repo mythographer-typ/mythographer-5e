@@ -41,7 +41,7 @@
 // string:enum > "aberration", "beast", "celestial", "construct", "dragon", "elemental", "fey", "fiend", "giant", "humanoid", "monstrosity", "ooze", "plant", "undead"
 
 
-#import "../../../external.typ": get, transl
+#import "../../../external.typ": transl
 #import "../utils.typ": capitalize
 #import "../../../utils/utils.typ": to-string
 
@@ -59,13 +59,16 @@
 
   let beast_size = none
   if body.size.len() > 1 {
-    // beast_size = transl("creature-description", msize: body.size.last(), mtype: mtype)
-    best_size = transl("creature", mtype: mtype, msize: body.size.last(), count: "one")
-    let body1 = body
-    body1.pop()
-    beast_size = [#beast_size #body1.map(size => get.text(transl("msize", msize: size)))]
+    // e.g. ("S", "M") -> "Small or Medium humanoid"; each locale decides agreement and word order
+    let sizes = body.size.map(size => transl("size-word", mtype: mtype, msize: size, count: "one", mode: str))
+    let or-word = " " + transl("or", mode: str) + " "
+    beast_size = transl(
+      "creature-sizes",
+      mtype: mtype,
+      count: "one",
+      sizes: sizes.join(", ", last: or-word),
+    )
   } else {
-    // beast_size = transl("creature-description", msize: body.size.last(), mtype: mtype)
     beast_size = transl("creature", mtype: mtype, msize: body.size.last(), count: "one")
   }
 

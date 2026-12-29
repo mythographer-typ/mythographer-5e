@@ -26,6 +26,9 @@ prerequisite = Pré-requisito
 ##   swarm    ($msize, $count, $gender, $inner)  -> "<size> swarm of <inner>"
 ##     $inner is a creature phrase the code already built (plural, with the swarm's creature size)
 ##     the code calls gender/swarm with mtype "swarm" and count 1
+##   size-word      ($mtype, $msize, $count)     -> the size adjective alone, agreeing with the type
+##   creature-sizes ($mtype, $count, $sizes)     -> "<sizes> <type>" for creatures with several sizes
+##     $sizes is already joined by the code from size-word results ("Small or Medium")
 ## Helper messages (size, type, swarm-noun) may be restructured freely.
 
 # Portuguese nouns are masculine (m) or feminine (f); the size adjective follows the noun
@@ -279,6 +282,27 @@ creature = { type } { $mtype ->
         [undead] { size-m }
        *[other] { size-f }
     }
+
+# size-word / creature-sizes: same agreement as creature, for monsters with several sizes
+size-word = { $mtype ->
+        [aberration] { size-f }
+        [beast] { size-f }
+        [celestial] { size-m }
+        [construct] { size-m }
+        [dragon] { size-m }
+        [elemental] { size-m }
+        [fey] { size-m }
+        [fiend] { size-m }
+        [giant] { size-m }
+        [humanoid] { size-m }
+        [monstrosity] { size-f }
+        [ooze] { size-f }
+        [plant] { size-f }
+        [undead] { size-m }
+       *[other] { size-f }
+    }
+
+creature-sizes = { type } { $sizes }
 
 swarm = { swarm-noun } { $gender ->
         [f] { size-f }
