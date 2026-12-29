@@ -87,52 +87,25 @@
 }
 
 // entrySpellcasting_frequency
-// Note: "x" means x/day, while "xa" means x/day each (which could also be x/month, x/month each, etc)
-#let entry-spellcasting-frequency(parent-key, body) = {
+// Note: "x" means x/<frequency>, while "xe" means x/<frequency> each (e.g. "3e" under `daily` -> "3/day each")
+// `frequency` is the parent key: rest, restLong, daily, weekly, monthly, yearly, charges, legendary
+#let entry-spellcasting-frequency(frequency, body) = {
   assert(type(body) == dictionary, message: "`entry-spellcasting-frequency` - only `dict` is supported.")
 
-  let spellcasting-frequency-keys = (
-    "1",
-    "2",
-    "3",
-    "4",
-    "5",
-    "6",
-    "7",
-    "8",
-    "9",
-  )
-
-  let spellcasting-frequency-keys-e = (
-    "1e",
-    "2e",
-    "3e",
-    "4e",
-    "5e",
-    "6e",
-    "7e",
-    "8e",
-    "9e",
-  )
-
-  for key in body.keys() {
-    assert(
-      spellcasting-frequency-keys.contains(key) or spellcasting-frequency-keys-e.contains(key),
-      message: "Invalid key",
-    )
-  }
+  // `regex` is shadowed by the local regex.typ module import, so check against the key list
+  let valid-keys = range(1, 10).map(str) + range(1, 10).map(n => str(n) + "e")
 
   let spells = ()
   for (key, value) in body.pairs() {
-    if key in spellcasting-frequency-keys {
-      let key = transl("spell-frequency", t: key)
-      spells.push([#key: #array-of-spell(value)#linebreak()])
-    }
-    if key in spellcasting-frequency-keys-e {
-      let key = transl("spell-frequency", t: key)
-      let each = transl("each")
-      spells.push([#key/#each: #array-of-spell(value)#linebreak()])
-    }
+    assert(
+      key in valid-keys,
+      message: "`entry-spellcasting-frequency` - invalid key `" + key + "`, expected 1-9 or 1e-9e.",
+    )
+
+    let each = key.ends-with("e")
+    let n = int(key.trim("e"))
+    let label = transl(if each { "spell-frequency-each" } else { "spell-frequency" }, t: frequency, n: n)
+    spells.push([#label: #array-of-spell(value)#linebreak()])
   }
 
   return [#spells.join("")]
@@ -140,24 +113,22 @@
 
 
 // entrySpellcasting_recharge
+// "5" -> "Recharge 5-6", "6" -> "Recharge 6" (same format as `{@recharge}` in regex.typ)
+#let entry-spellcasting-recharge(body) = {
+  assert(type(body) == dictionary, message: "`entry-spellcasting-recharge` - only `dict` is supported.")
 
-#let entry-spellcasting-recharge(key, body) = {
-  let spellcasting-recharge = ("1", "2", "3", "4", "5", "6")
-
-  // Check data
-  let body = body.at(key)
-  for key in body.keys() {
-    assert(spellcasting-recharge.contains(key), message: "Invalid key.")
-  }
-
-  // Process
-  let translated-recharge = transl("spell-frequency", t: recharge)
   let spells = ()
   for (key, value) in body.pairs() {
-    spells.push([#translated-recharge #key: #array-of-spell(value)#linebreak()])
+    assert(
+      key in ("1", "2", "3", "4", "5", "6"),
+      message: "`entry-spellcasting-recharge` - invalid key `" + key + "`, expected 1-6.",
+    )
+
+    let span = if key == "6" { "6" } else { key + "-6" }
+    spells.push([#transl("recharge") #span: #array-of-spell(value)#linebreak()])
   }
 
-  return [#spells.join(" ")#linebreak()]
+  return [#spells.join("")]
 }
 
 
@@ -223,7 +194,7 @@
     if keys.contains("monthly") { current-spell.push(entry-spellcasting-frequency("monthly", spell-block.monthly)) }
     if keys.contains("yearly") { current-spell.push(entry-spellcasting-frequency("yearly", spell-block.yearly)) }
     if keys.contains("charges") { current-spell.push(entry-spellcasting-frequency("charges", spell-block.charges)) }
-    if keys.contains("recharge") { current-spell.push(entry-spellcasting-recharge("recharge", spell-block.recharge)) }
+    if keys.contains("recharge") { current-spell.push(entry-spellcasting-recharge(spell-block.recharge)) }
     if keys.contains("legendary") {
       current-spell.push(entry-spellcasting-frequency("legendary", spell-block.legendary))
     }

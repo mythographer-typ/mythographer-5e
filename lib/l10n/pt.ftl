@@ -565,18 +565,27 @@ spell-type = { $t ->
    *[other] Erro de tradução no tipo de magia
 }
 
+# $t: frequency key from the data, $n: how many uses (a number)
 spell-frequency = { $t ->
-   [rest] descanso
-   [restLong] descanso longo
-   [daily] diário
-   [weekly] semanal
-   [monthly] mensal
-   [yearly] anual
-   [charges] cargas
-   [recharge] recarga
-   [legendary] lendário
+   [rest] { $n }/descanso
+   [restLong] { $n }/descanso longo
+   [daily] { $n }/dia
+   [weekly] { $n }/semana
+   [monthly] { $n }/mês
+   [yearly] { $n }/ano
+   [charges] { $n ->
+      [one] { $n } carga
+      *[other] { $n } cargas
+   }
+   [legendary] { $n ->
+      [one] { $n } ação lendária
+      *[other] { $n } ações lendárias
+   }
    *[other] Erro de tradução na frequência da magia
 }
+
+# "1e", "2e", ...: the same frequency, applied to each listed spell ("1/day each")
+spell-frequency-each = { spell-frequency } { each }
 
 each = cada
 

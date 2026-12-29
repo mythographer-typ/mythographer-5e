@@ -399,18 +399,27 @@ spell-type = { $t ->
    *[other] Translation Error in spell type
 }
 
+# $t: frequency key from the data, $n: how many uses (a number)
 spell-frequency = { $t ->
-   [rest] rest
-   [restLong] long rest
-   [daily] daily
-   [weekly] weekly
-   [monthly] monthly
-   [yearly] yearly
-   [charges] charges
-   [recharge] recharge
-   [legendary] legendary
+   [rest] { $n }/rest
+   [restLong] { $n }/long rest
+   [daily] { $n }/day
+   [weekly] { $n }/week
+   [monthly] { $n }/month
+   [yearly] { $n }/year
+   [charges] { $n ->
+      [one] { $n } charge
+      *[other] { $n } charges
+   }
+   [legendary] { $n ->
+      [one] { $n } legendary action
+      *[other] { $n } legendary actions
+   }
    *[other] Translation Error in spell frequency
 }
+
+# "1e", "2e", ...: the same frequency, applied to each listed spell ("1/day each")
+spell-frequency-each = { spell-frequency } { each }
 
 each = each
 

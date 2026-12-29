@@ -564,18 +564,27 @@ spell-type = { $t ->
    *[other] Errore di traduzione nel tipo di incantesimo
 }
 
+# $t: frequency key from the data, $n: how many uses (a number)
 spell-frequency = { $t ->
-   [rest] riposo
-   [restLong] riposo lungo
-   [daily] giornaliero
-   [weekly] settimanale
-   [monthly] mensile
-   [yearly] annuale
-   [charges] cariche
-   [recharge] ricarica
-   [legendary] leggendario
+   [rest] { $n }/riposo
+   [restLong] { $n }/riposo lungo
+   [daily] { $n }/giorno
+   [weekly] { $n }/settimana
+   [monthly] { $n }/mese
+   [yearly] { $n }/anno
+   [charges] { $n ->
+      [one] { $n } carica
+      *[other] { $n } cariche
+   }
+   [legendary] { $n ->
+      [one] { $n } azione leggendaria
+      *[other] { $n } azioni leggendarie
+   }
    *[other] Errore di traduzione nella frequenza dell'incantesimo
 }
+
+# "1e", "2e", ...: the same frequency, applied to each listed spell ("1/day each")
+spell-frequency-each = { spell-frequency } { each }
 
 each = ciascuno
 
