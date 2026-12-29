@@ -18,222 +18,272 @@ duration = Durata
 ## Feat
 prerequisite = Prerequisito
 
-
 ###############################################
 ##### Monster
+## Contract (every locale must provide these messages):
+##   gender   ($mtype)                            -> grammar token for the noun, passed back as $gender
+##   creature ($mtype, $msize, $count, $gender)  -> "<size> <type>"
+##   swarm    ($msize, $count, $gender, $inner)  -> "<size> swarm of <inner>"
+##     $inner is a creature phrase the code already built (plural, with the swarm's creature size)
+##     the code calls gender/swarm with mtype "swarm" and count 1
+## Helper messages (size, type, swarm-noun) may be restructured freely.
 
-### Size
-# F = Infinitesimale, D = Minuscola, T = Minuscola, S = Piccola, M = Media, L = Grande, H = Enorme, G = Mastodontica, C = Colossale, V = Variabile
-msize =
-    { $msize ->
-         [F]
-            { $mtype ->
-               [aberration] Infinitesimale
-               [beast] Infinitesimale
-               [celestial] Infinitesimale
-               [construct] Infinitesimale
-               [dragon] Infinitesimale
-               [elemental] Infinitesimale
-               [fey] Infinitesimale
-               [fiend] Infinitesimale
-               [giant] Infinitesimale
-               [humanoid] Infinitesimale
-               [monstrosity] Infinitesimale
-               [ooze] Infinitesimale
-               [plant] Infinitesimale
-               [undead] Infinitesimale
-               *[other] Infinitesimale
-            }
-         [D]
-            { $mtype ->
-               [aberration] Minuscola
-               [beast] Minuscola
-               [celestial] Minuscolo
-               [construct] Minuscolo
-               [dragon] Minuscolo
-               [elemental] Minuscolo
-               [fey] Minuscolo
-               [fiend] Minuscolo
-               [giant] Minuscolo
-               [humanoid] Minuscolo
-               [monstrosity] Minuscola
-               [ooze] Minuscola
-               [plant] Minuscola
-               [undead] Minuscolo
-               *[other] Minuscolo
-            }
-         [T]
-            { $mtype ->
-               [aberration] Minuscola
-               [beast] Minuscola
-               [celestial] Minuscolo
-               [construct] Minuscolo
-               [dragon] Minuscolo
-               [elemental] Minuscolo
-               [fey] Minuscolo
-               [fiend] Minuscolo
-               [giant] Minuscolo
-               [humanoid] Minuscolo
-               [monstrosity] Minuscola
-               [ooze] Minuscola
-               [plant] Minuscola
-               [undead] Minuscolo
-               *[other] Minuscolo
-            }
-         [S]
-            { $mtype ->
-               [aberration] Piccola
-               [beast] Piccola
-               [celestial] Piccolo
-               [construct] Piccolo
-               [dragon] Piccolo
-               [elemental] Piccolo
-               [fey] Piccolo
-               [fiend] Piccolo
-               [giant] Piccolo
-               [humanoid] Piccolo
-               [monstrosity] Piccola
-               [ooze] Piccola
-               [plant] Piccola
-               [undead] Piccolo
-               *[other] Piccolo
-            }
-         [M]
-            { $mtype ->
-               [aberration] Media
-               [beast] Media
-               [celestial] Medio
-               [construct] Medio
-               [dragon] Medio
-               [elemental] Medio
-               [fey] Medio
-               [fiend] Medio
-               [giant] Medio
-               [humanoid] Medio
-               [monstrosity] Media
-               [ooze] Media
-               [plant] Media
-               [undead] Medio
-               *[other] Medio
-            }
-         [L]
-            { $mtype ->
-               [aberration] Grande
-               [beast] Grande
-               [celestial] Grande
-               [construct] Grande
-               [dragon] Grande
-               [elemental] Grande
-               [fey] Grande
-               [fiend] Grande
-               [giant] Grande
-               [humanoid] Grande
-               [monstrosity] Grande
-               [ooze] Grande 
-               [plant] Grande
-               [undead] Grande
-               *[other] Grande
-            }
-         [H]
-            { $mtype ->
-               [aberration] Enorme
-               [beast] Enorme
-               [celestial] Enorme
-               [construct] Enorme
-               [dragon] Enorme
-               [elemental] Enorme
-               [fey] Enorme
-               [fiend] Enorme
-               [giant] Enorme
-               [humanoid] Enorme
-               [monstrosity] Enorme
-               [ooze] Enorme
-               [plant] Enorme
-               [undead] Enorme
-               *[other] Enorme
-            }
-         [G]
-            { $mtype ->
-               [aberration] Mastodontica
-               [beast] Mastodontica
-               [celestial] Mastodontico
-               [construct] Mastodontico
-               [dragon] Mastodontico
-               [elemental] Mastodontico
-               [fey] Mastodontico
-               [fiend] Mastodontico
-               [giant] Mastodontico
-               [humanoid] Mastodontico
-               [monstrosity] Mastodontica
-               [ooze] Mastodontica
-               [plant] Mastodontica
-               [undead] Mastodontico
-               *[other] Mastodontico
-            }
-         [C]
-            { $mtype ->
-               [aberration] Colossale
-               [beast] Colossale
-               [celestial] Colossale
-               [construct] Colossale
-               [dragon] Colossale
-               [elemental] Colossale
-               [fey] Colossale
-               [fiend] Colossale
-               [giant] Colossale
-               [humanoid] Colossale
-               [monstrosity] Colossale
-               [ooze] Colossale
-               [plant] Colossale
-               [undead] Colossale
-               *[other] Colossale
-            }  
-         [V]
-            { $mtype ->
-               [aberration] Variabile
-               [beast] Variabile
-               [celestial] Variabile
-               [construct] Variabile
-               [dragon] Variabile
-               [elemental] Variabile
-               [fey] Variabile
-               [fiend] Variabile
-               [giant] Variabile
-               [humanoid] Variabile
-               [monstrosity] Variabile
-               [ooze] Variabile
-               [plant] Variabile
-               [undead] Variabile
-               *[other] Variabile
-            }
-       *[other] Sconosciuta
-    }
+# Italian nouns are masculine (m) or feminine (f); the size adjective follows the noun
+# and agrees with it in gender and number (Bestia Minuscola, Bestie Minuscole).
 
-
-
-### type
-mtype =
+gender =
     { $mtype ->
-         [aberration] Aberrazione
-         [beast] Bestia
-         [celestial] Celestiale
-         [construct] Costrutto
-         [dragon] Drago
-         [elemental] Elementale
-         [fey] Fatato
-         [fiend] Demone
-         [giant] Gigante
-         [humanoid] Umanoide
-         [monstrosity] Mostruosità
-         [ooze] Melma
-         [plant] Pianta
-         [undead] Non Morto
-         *[other] Creatura
+        [aberration] f
+        [beast] f
+        [celestial] m
+        [construct] m
+        [dragon] m
+        [elemental] m
+        [fey] m
+        [fiend] m
+        [giant] m
+        [humanoid] m
+        [monstrosity] f
+        [ooze] f
+        [plant] f
+        [undead] m
+        [swarm] m
+       *[other] f
     }
 
-creature-description =
-     { mtype } { msize }
+## Size: F D T S M L H G C V
+# size-m / size-f: masculine / feminine adjective, singular/plural via $count
 
+size-m =
+    { $msize ->
+        [F]
+            { $count ->
+                [one] Infinitesimale
+               *[other] Infinitesimali
+            }
+        [D]
+            { $count ->
+                [one] Minuscolo
+               *[other] Minuscoli
+            }
+        [T]
+            { $count ->
+                [one] Minuscolo
+               *[other] Minuscoli
+            }
+        [S]
+            { $count ->
+                [one] Piccolo
+               *[other] Piccoli
+            }
+        [M]
+            { $count ->
+                [one] Medio
+               *[other] Medii
+            }
+        [L]
+            { $count ->
+                [one] Grande
+               *[other] Grandi
+            }
+        [H]
+            { $count ->
+                [one] Enorme
+               *[other] Enormi
+            }
+        [G]
+            { $count ->
+                [one] Mastodontico
+               *[other] Mastodontici
+            }
+        [C]
+            { $count ->
+                [one] Colossale
+               *[other] Colossali
+            }
+        [V]
+            { $count ->
+                [one] Variabile
+               *[other] Variabili
+            }
+       *[other]
+            { $count ->
+                [one] Sconosciuto
+               *[other] Sconosciuti
+            }
+    }
+
+size-f =
+    { $msize ->
+        [F]
+            { $count ->
+                [one] Infinitesimale
+               *[other] Infinitesimali
+            }
+        [D]
+            { $count ->
+                [one] Minuscola
+               *[other] Minuscole
+            }
+        [T]
+            { $count ->
+                [one] Minuscola
+               *[other] Minuscole
+            }
+        [S]
+            { $count ->
+                [one] Piccola
+               *[other] Piccole
+            }
+        [M]
+            { $count ->
+                [one] Media
+               *[other] Medie
+            }
+        [L]
+            { $count ->
+                [one] Grande
+               *[other] Grandi
+            }
+        [H]
+            { $count ->
+                [one] Enorme
+               *[other] Enormi
+            }
+        [G]
+            { $count ->
+                [one] Mastodontica
+               *[other] Mastodontiche
+            }
+        [C]
+            { $count ->
+                [one] Colossale
+               *[other] Colossali
+            }
+        [V]
+            { $count ->
+                [one] Variabile
+               *[other] Variabili
+            }
+       *[other]
+            { $count ->
+                [one] Sconosciuta
+               *[other] Sconosciute
+            }
+    }
+
+## Type noun, singular/plural via $count
+
+type =
+    { $mtype ->
+        [aberration]
+            { $count ->
+                [one] Aberrazione
+               *[other] Aberrazioni
+            }
+        [beast]
+            { $count ->
+                [one] Bestia
+               *[other] Bestie
+            }
+        [celestial]
+            { $count ->
+                [one] Celestiale
+               *[other] Celestiali
+            }
+        [construct]
+            { $count ->
+                [one] Costrutto
+               *[other] Costrutti
+            }
+        [dragon]
+            { $count ->
+                [one] Drago
+               *[other] Draghi
+            }
+        [elemental]
+            { $count ->
+                [one] Elementale
+               *[other] Elementali
+            }
+        [fey]
+            { $count ->
+                [one] Fatato
+               *[other] Fatati
+            }
+        [fiend]
+            { $count ->
+                [one] Demone
+               *[other] Demoni
+            }
+        [giant]
+            { $count ->
+                [one] Gigante
+               *[other] Giganti
+            }
+        [humanoid]
+            { $count ->
+                [one] Umanoide
+               *[other] Umanoidi
+            }
+        [monstrosity]
+            { $count ->
+                [one] Mostruosità
+               *[other] Mostruosità
+            }
+        [ooze]
+            { $count ->
+                [one] Melma
+               *[other] Melme
+            }
+        [plant]
+            { $count ->
+                [one] Pianta
+               *[other] Piante
+            }
+        [undead]
+            { $count ->
+                [one] Non Morto
+               *[other] Non Morti
+            }
+       *[other]
+            { $count ->
+                [one] Creatura
+               *[other] Creature
+            }
+    }
+
+swarm-noun =
+    { $count ->
+        [one] Sciame
+       *[other] Sciami
+    }
+
+## Phrases: word order is decided here
+# creature picks the adjective from $mtype, so it also works when $gender is not passed
+
+creature = { type } { $mtype ->
+        [aberration] { size-f }
+        [beast] { size-f }
+        [celestial] { size-m }
+        [construct] { size-m }
+        [dragon] { size-m }
+        [elemental] { size-m }
+        [fey] { size-m }
+        [fiend] { size-m }
+        [giant] { size-m }
+        [humanoid] { size-m }
+        [monstrosity] { size-f }
+        [ooze] { size-f }
+        [plant] { size-f }
+        [undead] { size-m }
+       *[other] { size-f }
+    }
+
+swarm = { swarm-noun } { $gender ->
+        [f] { size-f }
+       *[m] { size-m }
+    } di { $inner }
 
 ### Alignment
 L = Legale
@@ -246,8 +296,15 @@ E = Malvagio
 U = Non Allineato
 A = Qualsiasi Allineamento
 
-LNXCNYE = Qualsiasi Allineamento Non-Buono
-LNXCNYG = Qualsiasi Allineamento Buono
+CGNYE = Qualsiasi Allineamento Caotico
+LGNYE = Qualsiasi Allineamento Legale
+NXGNYE = Qualsiasi Allineamento Neutrale
+NXCGNYE = Qualsiasi Allineamento Non Legale
+LNXGNYE = Qualsiasi Allineamento Non Caotico
+LNXCNYE = Qualsiasi Allineamento Non Buono
+LNXCG = Qualsiasi Allineamento Buono
+LNXCGNY = Qualsiasi Allineamento Non Malvagio
+LNXCE = Qualsiasi Allineamento Malvagio
 
 ### Speed
 stype = 
@@ -260,16 +317,11 @@ stype =
       *[other] sconosciuto
    }
 
-
-
 ### Misc
 dc = CD
 armor-class = Classe Armatura
 hit-points = Punti Vita
 speed = Velocità
-
-
-
 
 ### Ability Score
 str = { $t ->
@@ -302,7 +354,7 @@ ms = Attacco Magico da Mischia
 rs = Attacco Magico a Distanza
 mw = Attacco con Arma da Mischia
 rw = Attacco con Arma a Distanza
-mwrw = Melee or Ranged Weapon Attack
+mwrw = Attacco con Arma da Mischia o a Distanza
 
 recharge = Ricarica
 
@@ -336,7 +388,7 @@ skill = { $t ->
 }
 
 senses = { $t ->
-   *[sing] Sensi
+   *[sing] Senso
    [plur] Sensi
    [blindsight] vista cieca
    [darkvision] visione al buio
@@ -345,43 +397,40 @@ senses = { $t ->
    [passive] percezione passiva
 }
 
-
- 
 languages = { $t ->
    *[sing] Lingua
    [plur] Lingue
-   [X] Any (Choose)
-   [XX] All
-   [CS] Can't Speak Known Languages
-   [LF] Languages Known in Life
-   [TP] Telepathy
-   [OTH] Other
-   [AB] Abyssal
+   [X] Qualsiasi (a scelta)
+   [XX] Tutte
+   [CS] Non Parla le Lingue Conosciute
+   [LF] Lingue Conosciute in Vita
+   [TP] Telepatia
+   [OTH] Altro
+   [AB] Abissale
    [AQ] Aquan
    [AU] Auran
-   [C] Common
-   [CE] Celestial
-   [CSL] Common Sign Language
-   [D] Dwarvish
-   [DR] Draconic
-   [DS] Deep Speech
-   [DU] Druidic
-   [E] Elvish
-   [G] Gnomish
-   [GI] Giant
+   [C] Comune
+   [CE] Celestiale
+   [CSL] Linguaggio dei Segni Comune
+   [D] Nanico
+   [DR] Draconico
+   [DS] Linguaggio delle Profondità
+   [DU] Druidico
+   [E] Elfico
+   [G] Gnomesco
+   [GI] Gigante
    [GO] Goblin
    [GTH] Gith
    [H] Halfling
-   [I] Infernal
+   [I] Infernale
    [IG] Ignan
-   [O] Orc
-   [P] Primordial
-   [S] Sylvan
+   [O] Orchesco
+   [P] Primordiale
+   [S] Silvano
    [T] Terran
-   [TC] Thieves' cant
-   [U] Undercommon
+   [TC] Gergo dei Ladri
+   [U] Sottocomune
 }
-
 
 damage-type = { $t ->
    [acid] acido
@@ -389,18 +438,16 @@ damage-type = { $t ->
    [cold] freddo
    [fire] fuoco
    [force] forza
-   [lightning] lightning
+   [lightning] fulmine
    [necrotic] necrotico
-   [piercing] piercing
-   [poison] poison
+   [piercing] perforante
+   [poison] veleno
    [psychic] psichico
    [radiant] radiante
    [slashing] tagliente
-   [thunder] thunder
-   *[other] other damage
+   [thunder] tuono
+   *[other] altro danno
 }
-
-
 
 vulnerable = { $t ->
   *[sing] Vulnerabilità ai Danni
@@ -418,23 +465,23 @@ immune = { $t ->
 }
 
 data-condition = { $t -> 
-   [blinded] blinded
-   [charmed] charmed 
-   [deafened] deafened 
-   [exhaustion] exhaustion 
-   [frightened] frightened 
-   [grappled] grappled 
-   [incapacitated] incapacitated 
-   [invisible] invisible 
+   [blinded] accecato
+   [charmed] affascinato
+   [deafened] assordato
+   [exhaustion] indebolimento
+   [frightened] spaventato
+   [grappled] afferrato
+   [incapacitated] incapacitato
+   [invisible] invisibile
    [paralyzed] paralizzato
-   [petrified] pietrificato 
-   [poisoned] poisoned 
+   [petrified] pietrificato
+   [poisoned] avvelenato
    [prone] prono
-   [restrained] restrained 
-   [stunned] stunned 
-   [unconscious] unconscious 
-   [disease] disease
-   *[other] other condition
+   [restrained] trattenuto
+   [stunned] stordito
+   [unconscious] privo di sensi
+   [disease] malattia
+   *[other] altra condizione
 } 
 
 condition-immune = { $t ->
@@ -443,12 +490,12 @@ condition-immune = { $t ->
 }
 
 in-lair = o {$experience} PE nella tana
-in-laira = o {$experience} PE nella tana
 
+# 3 PE 700, o 1800 se parte di una congrega
+coven = o {$cr} ({$exp} PE) se parte di una congrega.
 xp = PE
 cr = Sfida
-proficiency-bonus = Bonus di Competenza
-
+proficiency-bonus = BC
 
 ################################################
 #### Actions | Reactions | Bonus | Legendary
@@ -457,11 +504,9 @@ reaction = Reazioni
 bonus = Azioni Bonus
 legendary = Azioni Leggendarie
 
-legendary-header = Legendary Action Uses: {$amount}. Immediately after another creature's turn, {$shortName} can expend a use to take one of the following actions. {$shortName} regains all expended uses at the start of each of its turns.
+legendary-header = Usi di Azione Leggendaria: {$amount}. Subito dopo il turno di un'altra creatura, {$shortName} può spendere un uso per effettuare una delle azioni seguenti. {$shortName} recupera tutti gli usi spesi all'inizio di ogni suo turno.
 
-legendary-header-lair = Legendary Action Uses: {$amount} ({$lairAmount} in Lair). Immediately after another creature's turn, {$shortName} can expend a use to take one of the following actions. {$shortName} regains all expended uses at the start of each of its turns.
-
-
+legendary-header-lair = Usi di Azione Leggendaria: {$amount} ({$lairAmount} nella Tana). Subito dopo il turno di un'altra creatura, {$shortName} può spendere un uso per effettuare una delle azioni seguenti. {$shortName} recupera tutti gli usi spesi all'inizio di ogni suo turno.
 
 attack = Attacco
 to-hit = per colpire
@@ -487,6 +532,28 @@ slot = { $t ->
 level = { $n ->
    *[other] { $n }° livello
 }
+
+spell-type = { $t ->
+   [constant] costante
+   [will] A volontà
+   [ritual] Rituale
+   *[other] Errore di traduzione nel tipo di incantesimo
+}
+
+spell-frequency = { $t ->
+   [rest] riposo
+   [restLong] riposo lungo
+   [daily] giornaliero
+   [weekly] settimanale
+   [monthly] mensile
+   [yearly] annuale
+   [charges] cariche
+   [recharge] ricarica
+   [legendary] leggendario
+   *[other] Errore di traduzione nella frequenza dell'incantesimo
+}
+
+each = ciascuno
 
 ## Bonus Action
 bonus-actions = Azioni Bonus
